@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Program Hitung Nilai Akhir</title>
+</head>
+<body>
+
+<h2>Program Hitung Nilai Akhir</h2>
+
+Nama Mahasiswa: <input type="text" id="nama"><br><br>
+Nilai Tugas: <input type="number" id="tugas"><br><br>
+Nilai UTS: <input type="number" id="uts"><br><br>
+Nilai UAS: <input type="number" id="uas"><br><br>
+
+<button onclick="hitungNilai()">Hitung</button>
+
+<p id="hasil"></p>
+
+<script>
+function hitungNilai() {
+    let nama = document.getElementById("nama").value;
+    let tugas = parseFloat(document.getElementById("tugas").value);
+    let uts = parseFloat(document.getElementById("uts").value);
+    let uas = parseFloat(document.getElementById("uas").value);
+
+    let nilaiAkhir = (tugas * 0.3) + (uts * 0.3) + (uas * 0.4);
+    let grade;
+
+    if (nilaiAkhir >= 80) grade = "A";
+    else if (nilaiAkhir >= 70) grade = "B";
+    else if (nilaiAkhir >= 59) grade = "C";
+    else if (nilaiAkhir >= 50) grade = "D";
+    else grade = "E";
+
+    document.getElementById("hasil").innerHTML =
+        "Nama: " + nama +
+        "<br>Nilai Akhir: " + nilaiAkhir.toFixed(2) +
+        "<br>Grade: " + grade;
+}
+</script>
+
+</body>
+</html>
